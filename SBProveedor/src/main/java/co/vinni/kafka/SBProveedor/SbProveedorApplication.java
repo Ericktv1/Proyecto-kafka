@@ -17,12 +17,4 @@ public class SbProveedorApplication {
 		SpringApplication.run(SbProveedorApplication.class, args);
 	}
 
-	@Bean
-	CommandLineRunner commandLineRunner(KafkaTemplate<String, Order> kafkaTemplate) {
-		return args -> {
-			// Mensaje de prueba al arrancar
-			Order o = new Order("Juan Pérez", List.of("Pizza Pepperoni", "Gaseosa"), new BigDecimal("45000"));
-			kafkaTemplate.send("orders-topic", o.getId(), o);
-		};
-	}
 }
